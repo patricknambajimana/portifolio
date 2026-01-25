@@ -1,7 +1,8 @@
 "use client";
 
-import { Mail, Github, Linkedin, Instagram, Phone, Copy, ExternalLink, Send } from "lucide-react";
+import { Mail, Github, Linkedin, Instagram, Phone, Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
+import ContactForm from "@/src/components/ContactForm";
 
 const contacts = [
   {
@@ -27,6 +28,7 @@ const contacts = [
     title: "LinkedIn",
     value: "linkedin/patricknambaijimana",
     actions: [
+      { type: "link", label: "Open", href: () => "https://www.linkedin.com/in/nambaijimana" },
       { type: "copy", label: "Copy", payloadKey: "value" },
     ],
   },
@@ -35,6 +37,7 @@ const contacts = [
     title: "Instagram",
     value: "Mr Patrick",
     actions: [
+      { type: "link", label: "Open", href: () => "https://www.instagram.com" },
       { type: "copy", label: "Copy", payloadKey: "value" },
     ],
   },
@@ -67,9 +70,9 @@ function ActionButton({
       onClick={onClick}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="flex items-center gap-1 rounded-full border border-cyan-700/60 px-3 py-1 text-xs font-medium text-cyan-100 transition hover:border-cyan-300 hover:text-cyan-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-1 focus-visible:ring-offset-cyan-950"
+      className="flex items-center justify-center gap-1 rounded-full border border-cyan-700/60 px-2 py-1 text-xs font-medium text-cyan-100 transition hover:border-cyan-300 hover:text-cyan-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-1 focus-visible:ring-offset-cyan-950 whitespace-nowrap"
     >
-      <Icon size={14} /> {label}
+      <Icon size={12} /> <span className="hidden sm:inline">{label}</span><span className="sm:hidden">{label.split(" ")[0]}</span>
     </button>
   );
 }
@@ -77,14 +80,17 @@ function ActionButton({
 export default function ContactCard() {
   const [toast, setToast] = useState<string | null>(null);
 
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 1200);
+  };
+
   const handleCopy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      setToast("Copied to clipboard");
-      setTimeout(() => setToast(null), 1200);
+      showToast("Copied to clipboard");
     } catch (e) {
-      setToast("Copy failed");
-      setTimeout(() => setToast(null), 1200);
+      showToast("Copy failed");
     }
   };
 
@@ -95,16 +101,16 @@ export default function ContactCard() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-3xl rounded-3xl border border-cyan-800 bg-cyan-950/60 p-6 shadow-xl shadow-cyan-900/40"
+      className="mx-auto w-full rounded-3xl border border-cyan-800 bg-cyan-950/60 p-4 shadow-xl shadow-cyan-900/40 sm:max-w-3xl sm:p-6"
       aria-labelledby="contact-title"
     >
-      <header className="mb-4 flex items-center justify-between">
+      <header className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-cyan-300/70">Get in touch</p>
-          <h2 id="contact-title" className="text-2xl font-semibold text-cyan-100">Contact</h2>
-          <p className="text-sm text-slate-200/70">Quick actions: copy, open links, or start a message.</p>
+          <h2 id="contact-title" className="text-xl font-semibold text-cyan-100 sm:text-2xl">Contact</h2>
+          <p className="text-xs text-slate-200/70 sm:text-sm">Quick actions: copy, open links, or start a message.</p>
         </div>
-        <span className="rounded-full border border-cyan-700 px-4 py-1 text-xs font-medium text-cyan-200">
+        <span className="w-fit rounded-full border border-cyan-700 px-3 py-1 text-xs font-medium text-cyan-200 whitespace-nowrap">
           Typically replies within a day
         </span>
       </header>
@@ -113,28 +119,28 @@ export default function ContactCard() {
         <div
           role="status"
           aria-live="polite"
-          className="mb-4 rounded-lg border border-emerald-700 bg-emerald-900/40 px-3 py-2 text-sm text-emerald-100"
+          className="mb-4 rounded-lg border border-emerald-700 bg-emerald-900/40 px-3 py-2 text-xs text-emerald-100 sm:text-sm"
         >
           {toast}
         </div>
       )}
 
-      <ul className="space-y-4">
+      <ul className="space-y-3 sm:space-y-4">
         {contacts.map(({ icon: Icon, title, value, actions }) => (
           <li
             key={title}
-            className="group flex items-start justify-between gap-4 rounded-xl border border-cyan-800 bg-cyan-900/30 p-4 transition hover:border-cyan-500"
+            className="group flex flex-col gap-3 rounded-xl border border-cyan-800 bg-cyan-900/30 p-3 transition hover:border-cyan-500 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:p-4"
           >
-            <div className="flex items-center gap-3">
-              <div className="rounded-lg border border-cyan-700 bg-cyan-950 p-2 text-cyan-200 group-hover:border-cyan-500">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="rounded-lg border border-cyan-700 bg-cyan-950 p-2 text-cyan-200 group-hover:border-cyan-500 flex-shrink-0">
                 <Icon size={18} aria-hidden="true" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-semibold text-cyan-100">{title}</p>
-                <p className="text-sm text-cyan-200/80">{value}</p>
+                <p className="text-xs text-cyan-200/80 break-all sm:text-sm">{value}</p>
               </div>
             </div>
-            <div className="flex flex-wrap justify-end gap-2">
+            <div className="flex flex-wrap gap-2 w-full sm:w-auto sm:justify-end sm:flex-shrink-0">
               {actions.map((a) => (
                 <ActionButton
                   key={a.label}
@@ -152,6 +158,9 @@ export default function ContactCard() {
           </li>
         ))}
       </ul>
+
+      {/* Email Form */}
+      <ContactForm onToast={showToast} />
     </section>
   );
 }

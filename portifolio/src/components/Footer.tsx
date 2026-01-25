@@ -25,12 +25,12 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-cyan-800/60 bg-cyan-950/80 py-10 text-cyan-100">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-cyan-800/60 bg-cyan-950/80 py-8 text-cyan-100 sm:py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 sm:gap-8">
           {/* Brand */}
           <div>
-            <p className="font-semibold text-cyan-50">Patrick Nambajimana</p>
+            <p className="text-sm font-semibold text-cyan-50">Patrick Nambajimana</p>
             <p className="text-xs text-cyan-200/70">Fullstack Developer</p>
             <p className="mt-2 text-xs text-cyan-200/60">React • TypeScript • Node.js • PostgreSQL • Django</p>
           </div>
@@ -74,7 +74,7 @@ export default function Footer() {
           {/* Connect */}
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-cyan-300">Connect</p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {socialLinks.map(({ icon: Icon, label, href, color }) => (
                 <a
                   key={label}

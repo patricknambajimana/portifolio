@@ -25,7 +25,7 @@ const projects: Project[] = [
     name: "Dukorane-Event",
     description:
       "An event management platform for creating and managing events.",
-    skills: ["React.js", "TypeScript", "Node.js", "PostgreSQL"],
+    skills: ["Nextjs", "TypeScript", "Node.js", "MongoDB"],
   },
   {
     name: "ERPA Rest System",
@@ -70,20 +70,20 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
 const SkillsCard = () => {
   return (
-    <section id="skills" className="mx-auto mt-14 max-w-5xl px-4">
-      <div className="flex items-center justify-between">
+    <section id="skills" className="mx-auto mt-6 max-w-5xl">
+      <div className="flex flex-col gap-2 sm:gap-4">
         <div>
-          <p className="text-sm uppercase tracking-[0.3em] text-cyan-300/70">
+          <p className="text-xs uppercase tracking-[0.3em] text-cyan-300/70 sm:text-sm">
             Professional Experience
           </p>
-          <h2 className="text-3xl font-bold text-cyan-100">Featured Projects</h2>
-          <p className="mt-2 text-sm text-slate-200/70">
+          <h2 className="text-2xl font-bold text-cyan-100 sm:text-3xl">Featured Projects</h2>
+          <p className="mt-2 text-xs text-slate-200/70 sm:text-sm">
             Clean, reusable cards showcasing what I built and the stack behind it.
           </p>
         </div>
       </div>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 sm:gap-6 sm:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.name} project={project} />
         ))}
