@@ -7,7 +7,7 @@ import FullstackProfile from "@/src/components/FullstackProfile";
 import ContactCard from "@/src/components/ContactCard";
 import Certificates from "@/src/components/Certificates";
 
-const page = () => {
+const Home = () => {
  
 
   return (
@@ -91,4 +91,4 @@ const page = () => {
 
 };
 
-export default page;
+export default Home;
