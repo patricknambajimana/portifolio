@@ -1,7 +1,7 @@
 "use client";
 
+import React, { useState } from "react";
 import { Mail, Github, Linkedin, Instagram, Phone, Copy, ExternalLink } from "lucide-react";
-import { useState } from "react";
 import ContactForm from "@/src/components/ContactForm";
 
 const contacts = [
@@ -150,7 +150,7 @@ export default function ContactCard() {
                   onClick={() =>
                     a.type === "copy"
                       ? handleCopy(a.payloadKey ? (a as any)[a.payloadKey] ?? value : value)
-                      : handleLink(typeof a.href === "function" ? a.href(value) : (a.href as string))
+                      : handleLink(typeof a.href === "function" ? a.href(value) : (a as any).href || "")
                   }
                 />
               ))}

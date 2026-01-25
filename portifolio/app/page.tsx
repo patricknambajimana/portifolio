@@ -1,5 +1,5 @@
 "use client";
-
+import React from "react";
 import SkillsCard from "@/src/components/SkillsCard";
 import { TypeAnimation } from "react-type-animation";
 import { Download } from "lucide-react";

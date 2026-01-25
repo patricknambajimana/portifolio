@@ -1,5 +1,5 @@
 import Link from "next/link";
-
+import React from "react";
 const navLinks = [
   { href: "/#home", label: "Home" },
   { href: "/#about", label: "About" },
