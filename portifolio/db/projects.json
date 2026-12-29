@@ -1,0 +1,140 @@
+[
+  {
+    "name": "AchaService",
+    "tagline": "Event management and booking platform",
+    "summary": "A live platform where clients book protocol teams, servers, decoration, cakes, coffee and bartending for weddings, bridal showers and graduations.",
+    "interface": [],
+    "server": [],
+    "data": [],
+    "repoUrl": null,
+    "liveUrl": "https://www.achaservice.com/",
+    "imageUrl": "/images/projects/achaservice.webp",
+    "featured": true
+  },
+  {
+    "name": "DCP",
+    "tagline": "Cooperative management system",
+    "summary": "As frontend developer, I build role-based interfaces for members, managers, logistics and board leaders, so each user sees only what their role allows.",
+    "interface": [
+      "Next.js"
+    ],
+    "server": [
+      "NestJS"
+    ],
+    "data": [],
+    "repoUrl": null,
+    "liveUrl": "https://dukorane.tuyishime.com/",
+    "imageUrl": "/images/projects/dcp.webp",
+    "featured": true
+  },
+  {
+    "name": "Iduka",
+    "tagline": "Retail and e-commerce management platform",
+    "summary": "Inventory, sales, financial tracking and user management with role-based access. The REST API is documented with OpenAPI and the backend is deployed on Render.",
+    "interface": [],
+    "server": [
+      "Python",
+      "Flask"
+    ],
+    "data": [
+      "MongoDB"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "featured": true
+  },
+  {
+    "name": "Family Wallet",
+    "tagline": "Family savings and lending system",
+    "summary": "Family members save monthly shares, borrow at low interest, and share the interest earned at the end of each period.",
+    "interface": [],
+    "server": [],
+    "data": [],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "featured": true
+  },
+  {
+    "name": "Predictive analytics",
+    "tagline": "Machine learning",
+    "summary": "Prepared datasets, trained classification, regression and time-series models, and evaluated them with MAE, RMSE, R² and classification metrics.",
+    "interface": [],
+    "server": [],
+    "data": [
+      "Python",
+      "Scikit-learn",
+      "Pandas"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "featured": true
+  },
+  {
+    "name": "Box Spoilage Protector",
+    "tagline": "IoT project",
+    "summary": "Helps protect boxed goods from spoiling.",
+    "interface": [],
+    "server": [],
+    "data": [],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "featured": false
+  },
+  {
+    "name": "Aguka",
+    "tagline": "Group project",
+    "summary": "Savings group and business management platform.",
+    "interface": [
+      "React",
+      "TypeScript"
+    ],
+    "server": [
+      "Node.js"
+    ],
+    "data": [
+      "PostgreSQL"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "featured": false
+  },
+  {
+    "name": "Dukorane",
+    "tagline": "Group project",
+    "summary": "Event creation, registration and scheduling platform.",
+    "interface": [
+      "React"
+    ],
+    "server": [
+      "Django"
+    ],
+    "data": [],
+    "repoUrl": "https://github.com/patricknambajimana/dukorane-frontend",
+    "liveUrl": null,
+    "imageUrl": null,
+    "featured": false
+  },
+  {
+    "name": "RwRide",
+    "tagline": "Ride-hailing",
+    "summary": "Web application connecting riders and drivers.",
+    "interface": [
+      "React"
+    ],
+    "server": [
+      "Node.js"
+    ],
+    "data": [
+      "MongoDB"
+    ],
+    "repoUrl": "https://github.com/patricknambajimana/rwaride-fe",
+    "liveUrl": null,
+    "imageUrl": null,
+    "featured": false
+  }
+]

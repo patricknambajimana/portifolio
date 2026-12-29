@@ -1,15 +1,154 @@
 @import "tailwindcss";
 
-
-
+/* Deep green, sun yellow and sky blue: Rwanda's flag, starting from the green of the portrait's shirt. */
 @theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-
-
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-ground: #062a20;
+  --color-deep: #041d16;
+  --color-text: #f1f8f4;
+  --color-muted: #aecabe;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-sun: #ffce45;
+  --color-sky: #86cdf7;
+  --color-alert: #ffb39f;
 }
 
+html {
+  color-scheme: dark;
+  scroll-padding-top: 1rem;
+  background: var(--color-ground);
+}
 
+body {
+  color: var(--color-text);
+}
 
+/* Fixed light behind the page, so the glass has something to catch. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 40rem at 88% -5%, rgb(72 160 200 / 0.38), transparent 70%),
+    radial-gradient(50rem 40rem at 0% 45%, rgb(30 140 98 / 0.42), transparent 70%),
+    radial-gradient(50rem 36rem at 100% 105%, rgb(190 150 40 / 0.2), transparent 70%), var(--color-ground);
+}
 
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-deep);
+}
+
+@utility display {
+  font-stretch: 116%;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* A pane of glass: a lit top edge and a faint diagonal sheen. */
+@utility glass {
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04) 45%, rgb(255 255 255 / 0.07));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 20px 40px -24px rgb(0 0 0 / 0.55);
+}
+
+/* For panes that sit on top of other content. Keep these few: blur is expensive to draw. */
+@utility frosted {
+  background-color: rgb(4 29 22 / 0.62);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+@utility button {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.08);
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms;
+  &:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+@utility button-solid {
+  border-color: var(--color-sun);
+  background: var(--color-sun);
+  color: var(--color-deep);
+  &:hover {
+    background: #ffdf85;
+  }
+}
+
+@utility text-link {
+  color: var(--color-sky);
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@utility field {
+  width: 100%;
+  border: 1px solid rgb(255 255 255 / 0.42);
+  border-radius: 0.75rem;
+  background: rgb(4 29 22 / 0.55);
+  padding: 0.6875rem 0.875rem;
+  &::placeholder {
+    color: #8faea1;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-alert);
+  }
+}
+
+@media (min-width: 40rem) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+}
+
+/* Keep the bar out of the way of the keyboard while someone is typing. */
+body:has(input:focus, textarea:focus) .tab-bar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .frosted {
+    background-color: var(--color-deep);
+    backdrop-filter: none;
+  }
+}

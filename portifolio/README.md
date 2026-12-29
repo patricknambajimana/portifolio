@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Patrick Nambajimana's portfolio
 
-## Getting Started
+A full-stack portfolio built with Next.js, TypeScript, Tailwind CSS and PostgreSQL.
 
-First, run the development server:
+- **Public site** (`/`): projects from the database, skills, certificates and a contact form.
+- **Contact API** (`POST /api/contact`): validates, limits repeat senders, and stores each message. It can also email it.
+- **Dashboard** (`/admin`, opened by clicking the © line in the footer): publish posts, manage projects, read messages, see visitors and upload a new CV. Until then `/cv` sends `db/default-cv.pdf`. IP addresses are never stored. Visitors choose: accepting sets a cookie that recognises them when they return, and declining erases their visit. A post is something built, or a request that visitors can respond to.
+
+## Run it locally
+
+You need Node.js 22.
 
 ```bash
+npm install
+cp .env.example .env.local   # set ADMIN_PASSWORD and SESSION_SECRET
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000, or http://localhost:3000/admin to sign in.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+After pulling a change to `db/schema.sql`, restart `npm run dev`, or run `npm run db:setup` again for a hosted database.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+With no `DATABASE_URL`, development uses a small database inside the app, saved in `.data/`. It is only on your computer: a deployed site needs a real PostgreSQL database.
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What it holds |
+| --- | --- |
+| `src/lib/profile.ts` | Name, intro, skills, certificates and contact links |
+| `db/schema.sql`, `db/projects.json` | Tables and starter projects |
+| `src/lib/db.ts` | Hosted database, or the built-in one in development |
+| `src/lib/` | Database, sign-in, validation and rate limiting |
+| `app/admin/` | Admin pages and server actions |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use a host that runs Next.js on a server, such as Netlify or Vercel. GitHub Pages cannot run the API or admin.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a PostgreSQL database, for example on Neon or Supabase.
+2. Set the variables from `.env.example` on the host.
+3. Run `npm run db:setup` once with the production `DATABASE_URL`.
+4. Deploy with `portifolio` as the base directory.
