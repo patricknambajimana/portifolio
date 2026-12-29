@@ -1,17 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "@/src/lib/toast";
 import { parseMessage, type MessageErrors } from "@/src/lib/validation";
-
-type Status = { kind: "idle" | "sending" | "sent" } | { kind: "failed"; text: string };
 
 export default function ContactForm() {
   const [errors, setErrors] = useState<MessageErrors>({});
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [sending, setSending] = useState(false);
 
   function showErrors(form: HTMLFormElement, found: MessageErrors) {
     setErrors(found);
-    setStatus({ kind: "idle" });
     const first = (["name", "email", "message"] as const).find((key) => found[key]);
     if (first) form.querySelector<HTMLElement>(`#${first}`)?.focus();
   }
@@ -24,7 +22,7 @@ export default function ContactForm() {
     if (!parsed.ok) return showErrors(form, parsed.errors);
 
     setErrors({});
-    setStatus({ kind: "sending" });
+    setSending(true);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -33,13 +31,15 @@ export default function ContactForm() {
       });
       if (response.ok) {
         form.reset();
-        return setStatus({ kind: "sent" });
+        return toast.success("Message sent. Thank you, I will reply by email.");
       }
       const result = await response.json().catch(() => ({}));
       if (result.errors) return showErrors(form, result.errors);
-      setStatus({ kind: "failed", text: result.error ?? "Your message was not sent. Please email me instead." });
+      toast.error(result.error ?? "Your message was not sent. Please email me instead.");
     } catch {
-      setStatus({ kind: "failed", text: "Your message was not sent. Check your connection and try again." });
+      toast.error("Your message was not sent. Check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   }
 
@@ -69,13 +69,9 @@ export default function ContactForm() {
           <input name="website" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button type="submit" disabled={status.kind === "sending"} className="button button-solid">
-        {status.kind === "sending" ? "Sending…" : "Send message"}
+      <button type="submit" disabled={sending} className="button button-solid">
+        {sending ? "Sending…" : "Send message"}
       </button>
-      <p role="status" className="min-h-6 font-semibold">
-        {status.kind === "sent" && "Message sent. Thank you, I will reply by email."}
-        {status.kind === "failed" && <span className="text-alert">{status.text}</span>}
-      </p>
     </form>
   );
 }

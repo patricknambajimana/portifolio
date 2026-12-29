@@ -38,10 +38,9 @@ export default function MessageList({ messages }: { messages: readonly Message[]
                 {message.readAt ? "Mark unread" : "Mark read"}
               </button>
             </form>
-            <form action={removeMessage} className="ml-auto">
-              <input type="hidden" name="id" value={message.id} />
-              <DeleteButton what={`the message from ${message.name}`} />
-            </form>
+            <div className="ml-auto">
+              <DeleteButton id={message.id} what={`the message from ${message.name}`} remove={removeMessage} />
+            </div>
           </div>
         </li>
       ))}

@@ -23,9 +23,29 @@ export type PostInput = {
   url: string | null;
 };
 
+export type CertificateInput = {
+  title: string;
+  issuer: string;
+  year: number;
+  month: number | null;
+  url: string | null;
+};
+
 type Result<T, E> = { ok: true; value: T } | { ok: false; errors: E };
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+const isEmail = (value: string) => value.length <= 254 && /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(value);
+
+export function parseSignUp(form: FormData): Result<{ name: string; email: string; password: string }, string> {
+  const name = text(form.get("name")).replace(/\s+/g, " ");
+  const email = text(form.get("email"));
+  const password = String(form.get("password") ?? "");
+  if (!name || name.length > 100) return { ok: false, errors: "Enter a name of up to 100 characters." };
+  if (!isEmail(email)) return { ok: false, errors: "Enter an email address like name@example.com." };
+  if (password.length < 8 || password.length > 128) return { ok: false, errors: "Use a password of 8 to 128 characters." };
+  return { ok: true, value: { name, email, password } };
+}
 
 export function parseMessage(input: unknown): Result<MessageInput, MessageErrors> {
   const source = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
@@ -38,7 +58,7 @@ export function parseMessage(input: unknown): Result<MessageInput, MessageErrors
   if (!name) errors.name = "Enter your name.";
   else if (name.length > 100) errors.name = "Use 100 characters or fewer.";
 
-  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) || email.length > 254)
+  if (!isEmail(email))
     errors.email = "Enter an email address like name@example.com.";
 
   if (message.length < 10) errors.message = "Write at least 10 characters.";
@@ -102,5 +122,31 @@ export function parseProject(form: FormData): Result<ProjectInput, string> {
     return { ok: false, errors: "The picture must be a web link, or a file path that starts with /images/." };
   if (!Number.isInteger(value.position) || Math.abs(value.position) > 10000)
     return { ok: false, errors: "Order must be a whole number." };
+  return { ok: true, value };
+}
+
+export const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+export const certificateDate = ({ year, month }: { year: number; month: number | null }) =>
+  month ? `${MONTHS[month - 1]} ${year}` : String(year);
+
+export function parseCertificate(form: FormData): Result<CertificateInput, string> {
+  const value: CertificateInput = {
+    title: text(form.get("title")),
+    issuer: text(form.get("issuer")),
+    year: Number(text(form.get("year"))),
+    month: Number(text(form.get("month"))) || null,
+    url: text(form.get("url")) || null,
+  };
+  if (!value.title || value.title.length > 150) return { ok: false, errors: "Enter a certificate name of up to 150 characters." };
+  if (!value.issuer || value.issuer.length > 150) return { ok: false, errors: "Enter who gave it, in up to 150 characters." };
+  if (!Number.isInteger(value.year) || value.year < 1980 || value.year > 2100)
+    return { ok: false, errors: "Enter the year with four digits." };
+  if (value.month && !MONTHS[value.month - 1]) return { ok: false, errors: "Choose a month from the list." };
+  if (!value.url?.startsWith("/certificates/") && !isWebUrl(value.url))
+    return { ok: false, errors: "The link must start with https:// or http://." };
   return { ok: true, value };
 }

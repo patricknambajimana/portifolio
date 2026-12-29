@@ -107,6 +107,15 @@ body::before {
   }
 }
 
+@utility button-danger {
+  border-color: var(--color-alert);
+  background: var(--color-alert);
+  color: var(--color-deep);
+  &:hover {
+    background: #ffcabb;
+  }
+}
+
 @utility text-link {
   color: var(--color-sky);
   text-underline-offset: 4px;
@@ -143,6 +152,24 @@ body:has(input:focus, textarea:focus) .tab-bar {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+.popup::backdrop {
+  background: rgb(2 14 10 / 0.72);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast,
+  .popup[open] {
+    animation: arrive 180ms ease-out;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
   }
 }
 

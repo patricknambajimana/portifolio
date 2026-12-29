@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FolderPlus, PenLine } from "lucide-react";
 import { requireAdmin } from "@/src/lib/auth";
-import { getCvInfo, MAX_CV_BYTES } from "@/src/lib/cv";
+import { getCvInfo } from "@/src/lib/cv";
 import { countUnread, listMessages } from "@/src/lib/messages";
 import { listPosts } from "@/src/lib/posts";
 import { listProjects } from "@/src/lib/projects";
@@ -82,7 +82,7 @@ export default async function OverviewPage() {
             </span>
           )}
         </p>
-        <CvForm maxBytes={MAX_CV_BYTES} />
+        <CvForm />
       </section>
 
       <section className="glass mt-6 p-6">

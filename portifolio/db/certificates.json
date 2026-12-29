@@ -1,0 +1,32 @@
+[
+  { "title": "HCIA-Datacom V1.0 Course", "issuer": "Huawei ICT Academy", "year": 2026, "month": 11, "url": null },
+  { "title": "Data Science Lab", "issuer": "WorldQuant University", "year": 2026, "month": 10, "url": null },
+  {
+    "title": "AI and Machine Learning, Beginner and Intermediate",
+    "issuer": "Digital Talent Program, Ministry of ICT and Innovation and IHS",
+    "year": 2026,
+    "month": 7,
+    "url": null
+  },
+  {
+    "title": "Networking Basics",
+    "issuer": "Cisco Networking Academy",
+    "year": 2025,
+    "month": 12,
+    "url": "/certificates/networking-basics.pdf"
+  },
+  {
+    "title": "Introduction to Cybersecurity",
+    "issuer": "Cisco Networking Academy",
+    "year": 2025,
+    "month": 11,
+    "url": "/certificates/introduction-to-cybersecurity.pdf"
+  },
+  {
+    "title": "Code2Connect Fellowship in React.js (3 months)",
+    "issuer": "Solvit Africa",
+    "year": 2025,
+    "month": null,
+    "url": "/certificates/code2connect-react.jpeg"
+  }
+]

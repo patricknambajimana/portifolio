@@ -66,3 +66,27 @@ create table if not exists cv (
   data        bytea not null,
   updated_at  timestamptz not null default now()
 );
+
+-- Certificates on the home page. An uploaded file is shown instead of the link.
+create table if not exists certificates (
+  id          integer generated always as identity primary key,
+  title       text not null,
+  issuer      text not null,
+  year        integer not null,
+  month       integer check (month between 1 and 12),
+  url         text,
+  file        bytea,
+  file_type   text
+);
+-- Stored uncompressed, so a piece can be read without loading the whole file.
+alter table certificates alter column file set storage external;
+alter table cv alter column data set storage external;
+
+-- Pieces of a file that is still being uploaded.
+create table if not exists upload_parts (
+  upload      uuid not null,
+  part        integer not null,
+  data        bytea not null,
+  created_at  timestamptz not null default now(),
+  primary key (upload, part)
+);
