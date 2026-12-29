@@ -23,10 +23,9 @@ export default function EditItem({ id, title, note, remove, children }: EditItem
         </summary>
         <div className="pb-6 pt-2">
           {children}
-          <form action={remove} className="mt-5 border-t border-line pt-4">
-            <input type="hidden" name="id" value={id} />
-            <DeleteButton what={title} />
-          </form>
+          <div className="mt-5 border-t border-line pt-4">
+            <DeleteButton id={id} what={title} effect="It will disappear from your site." remove={remove} />
+          </div>
         </div>
       </details>
     </li>

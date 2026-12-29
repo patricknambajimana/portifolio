@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
 import type { Post } from "@/src/lib/posts";
 import { savePost } from "./actions";
-import { Field, SaveBar, submitWith } from "./fields";
+import { Field, SaveButton, submitWith } from "./fields";
+import { useSave } from "./useSave";
 
 export default function PostForm({ post }: { post?: Post }) {
-  const [state, action, pending] = useActionState(savePost, {});
+  const [action, pending] = useSave(savePost, post ? "Post saved." : "Post published.");
   const prefix = post ? `post-${post.id}` : "post-new";
   const kinds = [
     ["build", "Something I built"],
@@ -39,7 +39,7 @@ export default function PostForm({ post }: { post?: Post }) {
       </div>
       <Field prefix={prefix} name="body" label="Text" rows={5} defaultValue={post?.body} required maxLength={2000} />
       <Field prefix={prefix} name="url" label="Link (optional)" type="url" defaultValue={post?.url ?? ""} />
-      <SaveBar state={state} pending={pending} label={post ? "Save changes" : "Publish post"} />
+      <SaveButton pending={pending} label={post ? "Save changes" : "Publish post"} />
     </form>
   );
 }

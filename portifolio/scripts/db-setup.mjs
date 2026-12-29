@@ -21,6 +21,7 @@ try {
     { exec: (sql) => client.query(sql), query: (sql, params) => client.query(sql, params) },
     await read("../db/schema.sql"),
     JSON.parse(await read("../db/projects.json")),
+    JSON.parse(await read("../db/certificates.json")),
   );
   console.log(`Database is ready. Added ${added} projects.`);
 } finally {

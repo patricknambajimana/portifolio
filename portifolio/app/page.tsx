@@ -9,7 +9,9 @@ import PostList from "@/src/components/PostList";
 import ProjectList from "@/src/components/ProjectList";
 import portrait from "@/public/images/patrick.webp";
 import { VisitCounter } from "@/src/components/VisitCounter";
-import { certificates, education, internship, profile, skills } from "@/src/lib/profile";
+import { education, internship, profile, skills } from "@/src/lib/profile";
+import { certificateLink, getPublicCertificates } from "@/src/lib/certificates";
+import { certificateDate } from "@/src/lib/validation";
 import { getPublicPosts } from "@/src/lib/posts";
 import { getPublicProjects } from "@/src/lib/projects";
 
@@ -33,8 +35,16 @@ const contacts = [
 const external = (href: string) =>
   href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
+/** Warns visitors on mobile data before they open a large file. */
+const viewText = (size: number | null) =>
+  size && size > 1_000_000 ? `View certificate (${Math.round(size / 1_000_000)} MB)` : "View certificate";
+
 export default async function Home() {
-  const [projects, posts] = await Promise.all([getPublicProjects(), getPublicPosts()]);
+  const [projects, posts, certificates] = await Promise.all([
+    getPublicProjects(),
+    getPublicPosts(),
+    getPublicCertificates(),
+  ]);
 
   return (
     <>
@@ -158,24 +168,29 @@ export default async function Home() {
           </dl>
         </section>
 
-        <section id="certificates" className="wrap py-10 md:py-20">
-          <h2 className="display text-3xl md:text-5xl">Certificates</h2>
-          <ul className="mt-8 grid gap-x-12 lg:grid-cols-2">
-            {certificates.map((certificate) => (
-              <li key={certificate.title} className="border-t border-line py-5">
-                <h3 className="text-lg font-bold">{certificate.title}</h3>
-                <p className="text-muted">
-                  {certificate.issuer}, {certificate.date}
-                </p>
-                {certificate.file && (
-                  <p className="mt-2">
-                    <ExternalLink href={certificate.file} text="View certificate" about={certificate.title} />
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {certificates.length > 0 && (
+          <section id="certificates" className="wrap py-10 md:py-20">
+            <h2 className="display text-3xl md:text-5xl">Certificates</h2>
+            <ul className="mt-8 grid gap-x-12 lg:grid-cols-2">
+              {certificates.map((certificate) => {
+                const link = certificateLink(certificate);
+                return (
+                  <li key={certificate.id} className="border-t border-line py-5">
+                    <h3 className="break-words text-lg font-bold">{certificate.title}</h3>
+                    <p className="text-muted">
+                      {certificate.issuer}, {certificateDate(certificate)}
+                    </p>
+                    {link && (
+                      <p className="mt-2">
+                        <ExternalLink href={link} text={viewText(certificate.fileSize)} about={certificate.title} />
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         <section id="contact" className="wrap py-10 md:py-20">
           <div className="glass grid gap-12 p-6 sm:p-10 lg:grid-cols-2">
@@ -244,6 +259,9 @@ export default async function Home() {
             {/* The owner's way to the dashboard, left unlabelled so visitors are not pointed to it. */}
             <Link href="/admin" prefetch={false} className="inline-flex min-h-11 items-center">
               © {new Date().getFullYear()} {profile.name}
+            </Link>
+            <Link href="/account" prefetch={false} className="inline-flex min-h-11 items-center hover:text-text">
+              Account
             </Link>
             <CookieChoicesButton />
             <a href="#top" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-text">

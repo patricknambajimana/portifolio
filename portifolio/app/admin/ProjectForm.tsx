@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
 import type { Project } from "@/src/lib/projects";
 import { saveProject } from "./actions";
-import { Field, SaveBar, submitWith } from "./fields";
+import { Field, SaveButton, submitWith } from "./fields";
+import { useSave } from "./useSave";
 
 export default function ProjectForm({ project, nextPosition = 1 }: { project?: Project; nextPosition?: number }) {
-  const [state, action, pending] = useActionState(saveProject, {});
+  const [action, pending] = useSave(saveProject, project ? "Project saved." : "Project added to your site.");
   const prefix = project ? `project-${project.id}` : "project-new";
 
   return (
@@ -56,7 +56,7 @@ export default function ProjectForm({ project, nextPosition = 1 }: { project?: P
           Show in the main list
         </label>
       </div>
-      <SaveBar state={state} pending={pending} label={project ? "Save changes" : "Add project"} />
+      <SaveButton pending={pending} label={project ? "Save changes" : "Add project"} />
     </form>
   );
 }

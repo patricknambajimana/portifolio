@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChartColumn, FolderKanban, House, Inbox, PenLine } from "lucide-react";
+import { Award, ChartColumn, FolderKanban, House, Inbox, PenLine } from "lucide-react";
 
 const links = [
   { href: "/admin", label: "Overview", icon: House },
   { href: "/admin/posts", label: "Posts", icon: PenLine },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
+  { href: "/admin/certificates", label: "Certificates", icon: Award },
   { href: "/admin/messages", label: "Messages", icon: Inbox },
   { href: "/admin/visitors", label: "Visitors", icon: ChartColumn },
 ];
@@ -16,7 +17,7 @@ export default function DashboardNav({ unread }: { unread: number }) {
   const path = usePathname();
   return (
     <nav aria-label="Dashboard">
-      <ul className="grid grid-cols-5 gap-1 lg:grid-cols-1">
+      <ul className="grid grid-cols-3 gap-1 sm:grid-cols-6 lg:grid-cols-1">
         {links.map(({ href, label, icon: Icon }) => (
           <li key={href}>
             <Link

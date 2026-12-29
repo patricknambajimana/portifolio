@@ -51,32 +51,3 @@ export const skills = [
   { area: "Security", items: ["Information security", "Access control", "Network fundamentals"] },
   { area: "Tools", items: ["Git", "GitHub", "Linux/Ubuntu", "Postman", "OpenAPI", "KoboToolbox"] },
 ];
-
-/** Put the file in public/certificates and set `file` to show a "View certificate" link. */
-export const certificates: { title: string; issuer: string; date: string; file?: string }[] = [
-  { title: "HCIA-Datacom V1.0 Course", issuer: "Huawei ICT Academy", date: "November 2026" },
-  { title: "Data Science Lab", issuer: "WorldQuant University", date: "October 2026" },
-  {
-    title: "AI and Machine Learning, Beginner and Intermediate",
-    issuer: "Digital Talent Program, Ministry of ICT and Innovation and IHS",
-    date: "July 2026",
-  },
-  {
-    title: "Networking Basics",
-    issuer: "Cisco Networking Academy",
-    date: "December 2025",
-    file: "/certificates/networking-basics.pdf",
-  },
-  {
-    title: "Introduction to Cybersecurity",
-    issuer: "Cisco Networking Academy",
-    date: "November 2025",
-    file: "/certificates/introduction-to-cybersecurity.pdf",
-  },
-  {
-    title: "Code2Connect Fellowship in React.js (3 months)",
-    issuer: "Solvit Africa",
-    date: "2025",
-    file: "/certificates/code2connect-react.jpeg",
-  },
-];

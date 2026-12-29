@@ -31,14 +31,21 @@ With Neon Realtime set up, new contact messages appear on the dashboard's Messag
 
 On your host, set `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` as well.
 
+## Visitor accounts
+
+Visitors can create an account at `/sign-up` with an email and password. Neon Auth keeps the accounts, in the `neon_auth` schema of the same database. An account never opens the dashboard, which has its own password.
+
+`neon deploy` turns it on and fills in `NEON_AUTH_BASE_URL`. Add `NEON_AUTH_COOKIE_SECRET` yourself, and set both on your host.
+
 ## Where things live
 
 | Path | What it holds |
 | --- | --- |
-| `src/lib/profile.ts` | Name, intro, skills, certificates and contact links |
-| `db/schema.sql`, `db/projects.json` | Tables and starter projects |
+| `src/lib/profile.ts` | Name, intro, skills and contact links |
+| `db/schema.sql`, `db/projects.json`, `db/certificates.json` | Tables, starter projects and certificates |
 | `src/lib/db.ts` | Hosted database, or the built-in one in development |
 | `src/lib/live-messages.ts` | The live query behind the Messages page |
+| `src/lib/accounts.ts`, `app/account/` | Visitor accounts |
 | `src/lib/` | Database, sign-in, validation and rate limiting |
 | `app/admin/` | Admin pages and server actions |
 

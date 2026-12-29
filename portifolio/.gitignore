@@ -44,3 +44,6 @@ next-env.d.ts
 # built-in development database
 /.data/
 .neon
+
+# The CV has private contact details of referees, and this repository is public
+/db/default-cv.pdf

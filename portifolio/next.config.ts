@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   // Keeps the development badge away from the phone menu bar.
   devIndicators: { position: "top-right" },
-  // Room for a 4 MB CV upload.
+  // Room for one piece of an uploaded file, and the longest forms.
   experimental: { serverActions: { bodySizeLimit: "4.4mb" } },
   outputFileTracingIncludes: { "/cv": ["./db/default-cv.pdf"] },
   async headers() {

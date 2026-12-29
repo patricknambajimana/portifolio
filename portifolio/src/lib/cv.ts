@@ -1,7 +1,6 @@
 import "server-only";
 import { db } from "./db";
-
-export const MAX_CV_BYTES = 4_000_000;
+import { forgetUpload, joinedParts, streamFile, type Upload } from "./uploads";
 
 export type CvInfo = { name: string; size: number; updatedAt: Date };
 
@@ -13,17 +12,16 @@ export async function getCvInfo(): Promise<CvInfo | null> {
   return rows[0] ?? null;
 }
 
-export async function getCvData(): Promise<Uint8Array | null> {
-  const { rows } = await db().query<{ data: Uint8Array }>("select data from cv");
-  return rows[0]?.data ?? null;
+export async function getCvFile() {
+  const info = await getCvInfo();
+  return info && { size: info.size, body: streamFile("data", "cv", [], info.size) };
 }
 
-export async function saveCv(name: string, data: Uint8Array) {
+export async function saveCv(file: Upload) {
   await db().query(
-    `insert into cv (id, name, data) values (1, $1, $2)
+    `insert into cv (id, name, data) values (1, $1, ${joinedParts("$2")})
      on conflict (id) do update set name = excluded.name, data = excluded.data, updated_at = now()`,
-    [name, data],
+    [file.name, file.id],
   );
+  await forgetUpload(file.id);
 }
-
-export const isPdf = (data: Uint8Array) => Buffer.from(data.subarray(0, 5)).toString("latin1") === "%PDF-";

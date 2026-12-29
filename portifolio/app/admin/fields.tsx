@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition } from "react";
-import type { FormState } from "./actions";
+import { MAX_FILE_BYTES } from "@/src/lib/files";
 
 type FieldProps = Omit<React.ComponentProps<"input">, "prefix"> & {
   prefix: string;
@@ -35,15 +35,36 @@ export const submitWith = (action: (form: FormData) => void) => (event: React.Fo
   startTransition(() => action(form));
 };
 
-export function SaveBar({ state, pending, label }: { state: FormState; pending: boolean; label: string }) {
+type FileFieldProps = { id: string; name: string; label: string; accept: string; required?: boolean };
+
+export function FileField({ id, label, ...props }: FileFieldProps) {
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <button type="submit" disabled={pending} className="button button-solid">
-        {pending ? "Saving…" : label}
-      </button>
-      <p role="status" className="font-semibold">
-        {state.error ? <span className="text-alert">{state.error}</span> : state.saved && !pending ? "Saved." : null}
-      </p>
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="file"
+        {...props}
+        onChange={({ target }) => {
+          // Stops the form from being sent, and tells the user why, before a long upload.
+          const tooBig = (target.files?.[0]?.size ?? 0) > MAX_FILE_BYTES;
+          target.setCustomValidity(tooBig ? `Choose a file smaller than ${MAX_FILE_BYTES / 1_000_000} MB.` : "");
+          target.reportValidity();
+        }}
+        className="field file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white/15 file:px-3 file:py-1 file:font-semibold file:text-text"
+      />
     </div>
+  );
+}
+
+type SaveButtonProps = { pending: boolean; label: string; /** Percent of the file sent so far. */ sent?: number | null };
+
+export function SaveButton({ pending, label, sent = null }: SaveButtonProps) {
+  return (
+    <button type="submit" disabled={pending} className="button button-solid">
+      {!pending ? label : sent === null ? "Saving…" : `Uploading ${sent}%`}
+    </button>
   );
 }

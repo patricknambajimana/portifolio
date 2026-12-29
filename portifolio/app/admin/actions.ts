@@ -4,14 +4,16 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminConfigured, endSession, passwordMatches, requireAdmin, startSession } from "@/src/lib/auth";
-import { isPdf, MAX_CV_BYTES, saveCv } from "@/src/lib/cv";
+import { createCertificate, deleteCertificate, updateCertificate } from "@/src/lib/certificates";
+import { saveCv } from "@/src/lib/cv";
 import { deleteMessage, setMessageRead } from "@/src/lib/messages";
 import { createPost, deletePost, updatePost } from "@/src/lib/posts";
 import { createProject, deleteProject, updateProject } from "@/src/lib/projects";
 import { withinLimit } from "@/src/lib/rate-limit";
-import { parsePost, parseProject } from "@/src/lib/validation";
+import { findUpload, savePart } from "@/src/lib/uploads";
+import { parseCertificate, parsePost, parseProject } from "@/src/lib/validation";
 
-export type FormState = { error?: string; saved?: boolean };
+export type FormState = { error?: string };
 
 const idFrom = (form: FormData) => {
   const id = Number(form.get("id"));
@@ -53,7 +55,7 @@ export async function saveProject(_: FormState, form: FormData): Promise<FormSta
     await createProject(parsed.value);
   }
   siteChanged();
-  return { saved: true };
+  return {};
 }
 
 export async function removeProject(form: FormData) {
@@ -72,7 +74,7 @@ export async function savePost(_: FormState, form: FormData): Promise<FormState>
     await createPost(parsed.value);
   }
   siteChanged();
-  return { saved: true };
+  return {};
 }
 
 export async function removePost(form: FormData) {
@@ -81,16 +83,47 @@ export async function removePost(form: FormData) {
   siteChanged();
 }
 
+/** Receives one piece of a file, before the form it belongs to is saved. */
+export async function uploadPart(form: FormData) {
+  await requireAdmin();
+  const data = form.get("data");
+  if (!(data instanceof File)) throw new Error("Invalid piece");
+  await savePart(form.get("upload"), Number(form.get("part")), new Uint8Array(await data.arrayBuffer()));
+}
+
 export async function uploadCv(_: FormState, form: FormData): Promise<FormState> {
   await requireAdmin();
-  const file = form.get("cv");
-  if (!(file instanceof File) || file.size === 0) return { error: "Choose a PDF file first." };
-  if (file.size > MAX_CV_BYTES) return { error: `Choose a PDF smaller than ${MAX_CV_BYTES / 1_000_000} MB.` };
-  const data = Buffer.from(await file.arrayBuffer());
-  if (!isPdf(data)) return { error: "That file is not a PDF. Export your CV as PDF and try again." };
-  await saveCv(file.name.slice(0, 200), data);
+  const file = await findUpload(form, "cv");
+  if (!file) return { error: "Choose a PDF file first." };
+  if ("error" in file) return file;
+  if (file.type !== "application/pdf") return { error: "That file is not a PDF. Export your CV as PDF and try again." };
+  await saveCv(file);
   revalidatePath("/admin", "layout");
-  return { saved: true };
+  return {};
+}
+
+export async function saveCertificate(_: FormState, form: FormData): Promise<FormState> {
+  await requireAdmin();
+  const parsed = parseCertificate(form);
+  if (!parsed.ok) return { error: parsed.errors };
+  const file = await findUpload(form, "file");
+  if (file && "error" in file) return file;
+  if (file && !file.type) return { error: "Choose a PDF, PNG, JPEG or WebP file." };
+  if (form.get("id")) {
+    const change = file ?? (form.get("removeFile") === "on" ? null : undefined);
+    if (!(await updateCertificate(idFrom(form), parsed.value, change)))
+      return { error: "This certificate no longer exists." };
+  } else {
+    await createCertificate(parsed.value, file);
+  }
+  siteChanged();
+  return {};
+}
+
+export async function removeCertificate(form: FormData) {
+  await requireAdmin();
+  await deleteCertificate(idFrom(form));
+  siteChanged();
 }
 
 export async function toggleRead(form: FormData) {
