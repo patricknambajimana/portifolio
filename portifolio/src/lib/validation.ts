@@ -1,0 +1,106 @@
+export type MessageInput = { name: string; email: string; message: string };
+export type MessageErrors = Partial<Record<keyof MessageInput, string>>;
+
+export type ProjectInput = {
+  name: string;
+  tagline: string;
+  summary: string;
+  interface: string[];
+  server: string[];
+  data: string[];
+  repoUrl: string | null;
+  liveUrl: string | null;
+  imageUrl: string | null;
+  featured: boolean;
+  position: number;
+};
+
+export type PostInput = {
+  kind: "build" | "request";
+  title: string;
+  topic: string;
+  body: string;
+  url: string | null;
+};
+
+type Result<T, E> = { ok: true; value: T } | { ok: false; errors: E };
+
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+export function parseMessage(input: unknown): Result<MessageInput, MessageErrors> {
+  const source = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+  // Names end up in an email subject, so keep them on one line.
+  const name = text(source.name).replace(/\s+/g, " ");
+  const email = text(source.email);
+  const message = text(source.message);
+  const errors: MessageErrors = {};
+
+  if (!name) errors.name = "Enter your name.";
+  else if (name.length > 100) errors.name = "Use 100 characters or fewer.";
+
+  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) || email.length > 254)
+    errors.email = "Enter an email address like name@example.com.";
+
+  if (message.length < 10) errors.message = "Write at least 10 characters.";
+  else if (message.length > 5000) errors.message = "Use 5,000 characters or fewer.";
+
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, value: { name, email, message } };
+}
+
+function isWebUrl(value: string | null) {
+  if (!value) return true;
+  try {
+    return ["http:", "https:"].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+}
+
+export function parsePost(form: FormData): Result<PostInput, string> {
+  const kind = text(form.get("kind"));
+  const value = {
+    title: text(form.get("title")),
+    topic: text(form.get("topic")),
+    body: text(form.get("body")),
+    url: text(form.get("url")) || null,
+  };
+  if (kind !== "build" && kind !== "request") return { ok: false, errors: "Choose what kind of post this is." };
+  if (!value.title || value.title.length > 120) return { ok: false, errors: "Enter a title of up to 120 characters." };
+  if (value.topic.length > 40) return { ok: false, errors: "Use 40 characters or fewer for the topic." };
+  if (!value.body || value.body.length > 2000) return { ok: false, errors: "Enter a text of up to 2,000 characters." };
+  if (!isWebUrl(value.url)) return { ok: false, errors: "The link must start with https:// or http://." };
+  return { ok: true, value: { kind, ...value } };
+}
+
+export function parseProject(form: FormData): Result<ProjectInput, string> {
+  const list = (key: string) =>
+    text(form.get(key)).split(",").map((item) => item.trim()).filter(Boolean);
+  const url = (key: string) => text(form.get(key)) || null;
+
+  const value: ProjectInput = {
+    name: text(form.get("name")),
+    tagline: text(form.get("tagline")),
+    summary: text(form.get("summary")),
+    interface: list("interface"),
+    server: list("server"),
+    data: list("data"),
+    repoUrl: url("repoUrl"),
+    liveUrl: url("liveUrl"),
+    imageUrl: url("imageUrl"),
+    featured: form.get("featured") === "on",
+    position: Number(text(form.get("position")) || 0),
+  };
+
+  if (!value.name || value.name.length > 100) return { ok: false, errors: "Enter a name of up to 100 characters." };
+  if (value.tagline.length > 100) return { ok: false, errors: "Use 100 characters or fewer for the type." };
+  if (!value.summary || value.summary.length > 500)
+    return { ok: false, errors: "Enter a summary of up to 500 characters." };
+  if (!isWebUrl(value.repoUrl) || !isWebUrl(value.liveUrl))
+    return { ok: false, errors: "Links must start with https:// or http://." };
+  if (!value.imageUrl?.startsWith("/images/") && !isWebUrl(value.imageUrl))
+    return { ok: false, errors: "The picture must be a web link, or a file path that starts with /images/." };
+  if (!Number.isInteger(value.position) || Math.abs(value.position) > 10000)
+    return { ok: false, errors: "Order must be a whole number." };
+  return { ok: true, value };
+}
