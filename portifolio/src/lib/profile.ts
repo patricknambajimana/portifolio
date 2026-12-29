@@ -1,10 +1,10 @@
 // Everything on the public page that is not stored in the database.
 export const profile = {
   name: "Patrick Nambajimana",
-  role: "Software developer in Kigali, Rwanda",
+  role: "Computer Science and IT professional in Kigali, Rwanda",
   intro:
-    "I study in the Computer Science department at the University of Rwanda. I design, build and deploy web applications, with practical experience in data analysis, machine learning, IoT, networking and cybersecurity.",
-  availability: "Open to different roles across IT.",
+    "I study in the Computer Science department at the University of Rwanda. My work covers software engineering, mobile development, databases, DevOps, networking, data analysis, machine learning and IoT.",
+  availability: "Open to roles in software engineering, mobile development, database administration, DevOps and other areas of IT.",
   languages: "Kinyarwanda (native), English (professional working proficiency)",
   email: "patricknambajimana6@gmail.com",
   phone: "+250 781 138 331",
@@ -44,6 +44,7 @@ export const education = {
 export const skills = [
   { area: "Languages", items: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript", "SQL"] },
   { area: "Web", items: ["React", "Next.js", "Redux", "HTML5", "CSS3", "Flask", "Django", "Node.js", "Express", "REST APIs"] },
+  { area: "Mobile", items: ["React Native", "Flutter", "Kotlin"] },
   { area: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
   { area: "Data and ML", items: ["Pandas", "NumPy", "Scikit-learn", "Jupyter", "ETL", "Power BI"] },
   { area: "IoT", items: ["Arduino", "Raspberry Pi", "Sensor integration"] },

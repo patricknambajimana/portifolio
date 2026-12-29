@@ -22,6 +22,15 @@ After pulling a change to `db/schema.sql`, restart `npm run dev`, or run `npm ru
 
 With no `DATABASE_URL`, development uses a small database inside the app, saved in `.data/`. It is only on your computer: a deployed site needs a real PostgreSQL database.
 
+## Live messages
+
+With Neon Realtime set up, new contact messages appear on the dashboard's Messages page without a refresh. Without it, the page works as before and shows them on the next load.
+
+1. Link your Neon project with `neon link`, then run `neon deploy` to turn on what `neon.ts` declares.
+2. Run `neon env pull --service postgres --service realtime` to fill `.env.local`.
+
+On your host, set `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` as well.
+
 ## Where things live
 
 | Path | What it holds |
@@ -29,6 +38,7 @@ With no `DATABASE_URL`, development uses a small database inside the app, saved 
 | `src/lib/profile.ts` | Name, intro, skills, certificates and contact links |
 | `db/schema.sql`, `db/projects.json` | Tables and starter projects |
 | `src/lib/db.ts` | Hosted database, or the built-in one in development |
+| `src/lib/live-messages.ts` | The live query behind the Messages page |
 | `src/lib/` | Database, sign-in, validation and rate limiting |
 | `app/admin/` | Admin pages and server actions |
 

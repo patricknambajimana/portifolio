@@ -6,9 +6,9 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  title: { default: `${profile.name}, full-stack developer`, template: `%s | ${profile.name}` },
+  title: { default: `${profile.name}, Computer Science and IT professional`, template: `%s | ${profile.name}` },
   description: profile.intro,
-  openGraph: { title: `${profile.name}, full-stack developer`, description: profile.intro, type: "website" },
+  openGraph: { title: `${profile.name}, Computer Science and IT professional`, description: profile.intro, type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
