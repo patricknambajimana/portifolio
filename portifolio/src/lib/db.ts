@@ -1,5 +1,9 @@
 import "server-only";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { Pool } from "pg";
+
+// Node gives each address 250 ms to answer. A database on another continent needs longer.
+setDefaultAutoSelectFamilyAttemptTimeout(3000);
 
 export type Database = {
   query<T = unknown>(sql: string, params?: unknown[]): Promise<{ rows: T[]; rowCount: number | null }>;
@@ -32,9 +36,10 @@ async function openLocal(): Promise<Database> {
 
 function openPool() {
   const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    // Neon's own strings say "require". This keeps the same checks and avoids a warning from pg.
+    connectionString: process.env.DATABASE_URL?.replace("sslmode=require", "sslmode=verify-full"),
     max: 3,
-    connectionTimeoutMillis: 8000,
+    connectionTimeoutMillis: 15000,
     idleTimeoutMillis: 10000,
   });
   // Without a listener, a dropped idle connection would crash the process.

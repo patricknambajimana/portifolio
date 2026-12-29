@@ -15,12 +15,14 @@ export async function saveMessage({ name, email, message }: MessageInput) {
   await db().query("insert into messages (name, email, body) values ($1, $2, $3)", [name, email, message]);
 }
 
+const NEWEST = `select id, name, email, body, read_at as "readAt", created_at as "createdAt"
+  from messages order by created_at desc, id desc`;
+
+/** What the messages page subscribes to. A live query cannot use now() or other changing values. */
+export const LIVE_MESSAGES_SQL = `${NEWEST} limit 200`;
+
 export async function listMessages(limit = 200): Promise<Message[]> {
-  const { rows } = await db().query<Message>(
-    `select id, name, email, body, read_at as "readAt", created_at as "createdAt"
-     from messages order by created_at desc, id desc limit $1`,
-    [limit],
-  );
+  const { rows } = await db().query<Message>(`${NEWEST} limit $1`, [limit]);
   return rows;
 }
 
