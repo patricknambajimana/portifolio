@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { adminConfigured, endSession, passwordMatches, requireAdmin, startSession } from "@/src/lib/auth";
 import { createCertificate, deleteCertificate, updateCertificate } from "@/src/lib/certificates";
 import { saveCv } from "@/src/lib/cv";
+import { PICTURE_PATH } from "@/src/lib/files";
 import { deleteMessage, setMessageRead } from "@/src/lib/messages";
 import { createPost, deletePost, updatePost } from "@/src/lib/posts";
 import { createProject, deleteProject, updateProject } from "@/src/lib/projects";
@@ -49,6 +50,10 @@ export async function saveProject(_: FormState, form: FormData): Promise<FormSta
   await requireAdmin();
   const parsed = parseProject(form);
   if (!parsed.ok) return { error: parsed.errors };
+  const picture = await findUpload(form, "picture");
+  if (picture && "error" in picture) return picture;
+  if (picture && !picture.type.startsWith("image/")) return { error: "Choose a PNG, JPEG or WebP picture." };
+  if (picture) parsed.value.imageUrl = PICTURE_PATH + picture.id;
   if (form.get("id")) {
     if (!(await updateProject(idFrom(form), parsed.value))) return { error: "This project no longer exists." };
   } else {

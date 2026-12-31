@@ -23,7 +23,8 @@ export default async function ProjectsPage() {
           <ul className="mt-2 divide-y divide-line">
             {projects.map((project) => (
               <EditItem key={project.id} id={project.id} title={project.name} note={project.tagline} remove={removeProject}>
-                <ProjectForm project={project} />
+                {/* A new picture resets the form, so its old link is not saved again. */}
+                <ProjectForm key={project.imageUrl} project={project} />
               </EditItem>
             ))}
           </ul>

@@ -1,3 +1,5 @@
+import { PICTURE_PATH } from "./files";
+
 export type MessageInput = { name: string; email: string; message: string };
 export type MessageErrors = Partial<Record<keyof MessageInput, string>>;
 
@@ -118,8 +120,9 @@ export function parseProject(form: FormData): Result<ProjectInput, string> {
     return { ok: false, errors: "Enter a summary of up to 500 characters." };
   if (!isWebUrl(value.repoUrl) || !isWebUrl(value.liveUrl))
     return { ok: false, errors: "Links must start with https:// or http://." };
-  if (!value.imageUrl?.startsWith("/images/") && !isWebUrl(value.imageUrl))
-    return { ok: false, errors: "The picture must be a web link, or a file path that starts with /images/." };
+  const ownPicture = ["/images/", PICTURE_PATH].some((path) => value.imageUrl?.startsWith(path));
+  if (!ownPicture && !isWebUrl(value.imageUrl))
+    return { ok: false, errors: "To use a picture from your computer, choose it under “Upload a picture”." };
   if (!Number.isInteger(value.position) || Math.abs(value.position) > 10000)
     return { ok: false, errors: "Order must be a whole number." };
   return { ok: true, value };

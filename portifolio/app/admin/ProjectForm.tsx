@@ -1,12 +1,28 @@
 "use client";
 
 import type { Project } from "@/src/lib/projects";
+import { parseProject } from "@/src/lib/validation";
 import { saveProject } from "./actions";
-import { Field, SaveButton, submitWith } from "./fields";
+import { Field, FileField, SaveButton, submitWith } from "./fields";
 import { useSave } from "./useSave";
 
+function findMistake(form: FormData) {
+  const picture = form.get("picture");
+  if (picture instanceof File && picture.size > 0) {
+    if (picture.type === "application/pdf") return "Choose a PNG, JPEG or WebP picture.";
+    // The uploaded picture is used instead of the link.
+    form.set("imageUrl", "");
+  }
+  const parsed = parseProject(form);
+  return parsed.ok ? undefined : parsed.errors;
+}
+
 export default function ProjectForm({ project, nextPosition = 1 }: { project?: Project; nextPosition?: number }) {
-  const [action, pending] = useSave(saveProject, project ? "Project saved." : "Project added to your site.");
+  const [action, pending, sent] = useSave(
+    saveProject,
+    project ? "Project saved." : "Project added to your site.",
+    findMistake,
+  );
   const prefix = project ? `project-${project.id}` : "project-new";
 
   return (
@@ -34,10 +50,16 @@ export default function ProjectForm({ project, nextPosition = 1 }: { project?: P
         <Field prefix={prefix} name="liveUrl" label="App link" type="url" defaultValue={project?.liveUrl ?? ""} />
         <Field prefix={prefix} name="repoUrl" label="Code link" type="url" defaultValue={project?.repoUrl ?? ""} />
       </div>
+      <FileField
+        id={`${prefix}-picture`}
+        name="picture"
+        label={project?.imageUrl ? "Upload a new picture (optional)" : "Upload a picture (optional)"}
+        accept="image/png,image/jpeg,image/webp"
+      />
       <Field
         prefix={prefix}
         name="imageUrl"
-        label="Picture link"
+        label="Or a picture link"
         defaultValue={project?.imageUrl ?? ""}
         placeholder="https://… or /images/projects/name.webp"
       />
@@ -56,7 +78,7 @@ export default function ProjectForm({ project, nextPosition = 1 }: { project?: P
           Show in the main list
         </label>
       </div>
-      <SaveButton pending={pending} label={project ? "Save changes" : "Add project"} />
+      <SaveButton pending={pending} sent={sent} label={project ? "Save changes" : "Add project"} />
     </form>
   );
 }
